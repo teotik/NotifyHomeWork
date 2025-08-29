@@ -1,16 +1,37 @@
 package Notify;
 
+import java.sql.SQLOutput;
+import java.util.List;
+import java.util.Optional;
+
+
 public class Demo {
     public static void main(String[] args) {
-        Notification[] notification = new Notification[]{
-                new EmailNotification("mail-maquin@gmail.com", "notic"),
-                new SmsNotification("791811111111", "numberyour"),
-                new Notification("message", Priority.NORMAL)
-    };
-        for (Notification notifications : notification){
-            notifications.send();
+        NotificationManager<Notification> notificationManager = new NotificationManager<>();
+        notificationManager.add(new EmailNotification("Ivan.mail@mail.com", "Notification1"));
+        notificationManager.add(new EmailNotification("Ivan.mail@mail.com", "Notification2"));
+        notificationManager.add(new SmsNotification("9187805794", "Notification3" ));
+        notificationManager.add(new SmsNotification("9187805794", "Notification4" ));
+        EmailNotification emailNotification = new EmailNotification("mail", "notify");
+        notificationManager.add(emailNotification);
+
+        try{
+            notificationManager.add(emailNotification);
         }
-        System.out.println("Общее количество уведомлений: " + notification.length);
+        catch (DuplicateExeption d){
+            System.out.println(d.getMessage());
+        }
+        List<Notification> highPriority = notificationManager.get(Priority.HIGH);
+        System.out.println(notificationManager.get(Priority.HIGH));
+        for (Notification notification : highPriority) {
+            System.out.println(notification);
+        }
+
+        Optional<Notification> notificationFound = notificationManager.find(3);
+
+        notificationManager.find(2).get().sendWithLogging();
+
+        notificationManager.SendALl();
 
     }
 }
