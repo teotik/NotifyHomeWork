@@ -1,6 +1,8 @@
 package Notify;
 
-public class Notification {
+import java.io.Serializable;
+
+abstract class Notification implements Sendable {
     private final int id;
     private String message;
     private final Priority priority;
@@ -18,10 +20,8 @@ public class Notification {
         this.id = NextId++;
     }
 
-
-    public void send(){
-        System.out.println(this);
-    }
+    @Override
+    public abstract void send();
     public void send(String extra){
         System.out.println(this + "/n" + extra);
     }
@@ -43,6 +43,7 @@ public class Notification {
     public int getId() {
         return id;
     }
+
 }
 
 

@@ -10,10 +10,10 @@ public class EmailNotification extends Notification {
     @Override
     public void send() {
         System.out.println("Sending email to " + email);
-        super.send();
     }
 
     public String getEmail() {
         return email;
     }
 }
+

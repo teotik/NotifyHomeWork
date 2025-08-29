@@ -10,7 +10,6 @@ public class SmsNotification extends Notification {
     @Override
     public void send() {
         System.out.println("sending to phone: " + phone);
-        super.send();
     }
 
     public String getPhone() {
